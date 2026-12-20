@@ -11,7 +11,7 @@ import { news, type NewsItem } from '@/data/news';
 import { site } from '@/data/site';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+export const metadata: Metadata = { alternates: { canonical: '/', types: { 'application/rss+xml': '/rss.xml' } } };
 
 // 날짜 내림차순 (날짜 미상 항목은 게시판 맨 뒤)
 const byDateDesc = (a: NewsItem, b: NewsItem) => {
