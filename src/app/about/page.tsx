@@ -30,6 +30,9 @@ export default function AboutPage() {
                 {line}
               </p>
             ))}
+            <p className="pt-2 text-[15px] font-semibold text-navy-900">
+              한국AI평생교육협회 협회장 · AI 교육 강사 정경
+            </p>
           </div>
         </div>
       </section>

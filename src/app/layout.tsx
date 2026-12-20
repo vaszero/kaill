@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import MobileCTA from '@/components/MobileCTA';
 import JsonLd from '@/components/JsonLd';
 import { site } from '@/data/site';
+import { instructors } from '@/data/instructors';
 
 // 메인(홈) 검색 제목 — 강원 원주 중심 + 협회 강사진 전국 출강
 const homeTitle = `${site.name}(KAILEA) | 강원 원주 AI 교육 협회 · 전국 AI 강사 출강`;
@@ -58,11 +59,29 @@ export const metadata: Metadata = {
 // Organization 구조화 데이터 (SEO/GEO) — 값이 있는 연락처 항목만 포함
 const sameAs = Object.values(site.social).filter(Boolean);
 
+// 협회장 인물 정보 — AI 답변이 「정경 협회장」을 강사로 알아보도록
+const chief = instructors.find((i) => i.name === site.representative);
+const founderJsonLd = {
+  '@type': 'Person',
+  '@id': `${site.url}/about/#founder`,
+  name: site.representative,
+  alternateName: ['정경 협회장', 'Jung Kyung'],
+  jobTitle: '한국AI평생교육협회 협회장 · AI 교육 강사',
+  worksFor: { '@type': 'EducationalOrganization', name: site.name, url: site.url },
+  workLocation: { '@type': 'Place', name: '강원특별자치도 원주시' },
+  url: `${site.url}/about/`,
+  ...(chief ? { knowsAbout: chief.expertise, description: chief.bio } : {}),
+  hasOccupation: { '@type': 'Occupation', name: 'AI 교육 강사', occupationLocation: { '@type': 'Country', name: '대한민국' } },
+  ...(chief?.highlights ? { hasCredential: chief.highlights.filter((h) => /위원|자격|교수|강사|컨설턴트/.test(h)).map((h) => ({ '@type': 'EducationalOccupationalCredential', name: h })) } : {}),
+};
+
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
   alternateName: 'KAILEA',
   name: site.name,
+  founder: founderJsonLd,
+  employee: founderJsonLd,
   description: site.description,
   url: site.url,
   logo: `${site.url}/logo.png`,

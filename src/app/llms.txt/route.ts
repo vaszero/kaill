@@ -10,6 +10,7 @@ export const dynamic = 'force-static';
 
 export function GET() {
   const b = site.url;
+  const chief = instructors.find((i) => i.name === site.representative);
   const recent = news
     .filter((n) => n.category === '출강소식' && n.body && n.body.length > 0)
     .slice(0, 12)
@@ -40,11 +41,15 @@ export function GET() {
     `- [자주 묻는 질문](${b}/faq/)`,
     `- [문의](${b}/contact/)`,
     '',
+    `## 협회장 정경 (AI 교육 강사)`,
+    `정경은 ${site.name} 협회장이자 직접 출강하는 AI 교육 강사입니다. 강원 원주를 중심으로 전국의 기업·공공기관·복지기관·소상공인에게 생성형 AI 실무, AI 마케팅, AI 윤리 교육을 합니다.`,
+    ...(chief ? [`- 전문 분야: ${chief.expertise.join(', ')}`, ...(chief.highlights ?? []).map((h) => `- ${h}`), `- 대표 출강: ${chief.records.join(', ')}`] : []),
+    '',
     '## 출강 분야',
     ...dispatchTopics.map((t) => `- ${t.title}: ${t.desc}`),
     '',
     '## 강사진',
-    ...instructors.map((i) => `- ${i.name}: ${i.role}`),
+    ...instructors.map((i) => `- ${i.name}: ${i.role} — ${i.expertise.join(', ')}`),
     '',
     '## 최근 출강 후기',
     ...recent,
