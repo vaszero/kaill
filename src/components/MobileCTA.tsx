@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { primaryCta, secondaryCta } from '@/data/nav';
+import { site } from '@/data/site';
 
-// 모바일 하단 고정 CTA 2종 — 출강 문의(주) · 과정 문의(부)
+// 모바일 하단 고정 CTA — 출강 문의(주) · 과정 문의(부) · 전화
 export default function MobileCTA() {
   const pathname = usePathname();
   // 후기 작성 페이지(QR 진입)에서는 입력을 가리지 않도록 숨김
@@ -19,6 +20,9 @@ export default function MobileCTA() {
         <Link href={secondaryCta.href} className="btn-secondary flex-1 !py-2.5 !text-sm">
           {secondaryCta.label}
         </Link>
+        <a href={`tel:${site.phone.replace(/-/g, '')}`} className="btn-secondary !px-3 !py-2.5 !text-sm" aria-label={`전화 상담 ${site.phone}`}>
+          전화
+        </a>
       </div>
     </div>
   );

@@ -5,7 +5,12 @@ import TopicCard from '@/components/TopicCard';
 import ProcessSteps from '@/components/ProcessSteps';
 import InstructorGrid from '@/components/InstructorGrid';
 import InquiryForm from '@/components/forms/InquiryForm';
-import { dispatchTopics, dispatchAudiences } from '@/data/dispatchTopics';
+import { dispatchTopics, dispatchAudiences, dispatchFormats } from '@/data/dispatchTopics';
+import { site } from '@/data/site';
+
+// 「교육 제안서 요청」 — 문의 폼에 요청 문구를 미리 채움 (전체 이동이라 <a> 사용)
+const proposalHref = `/dispatch/?plan=${encodeURIComponent('[교육 제안서 요청] 내부 결재용 강의 구성안과 견적서를 받고 싶습니다.')}#inquiry`;
+const tel = `tel:${site.phone.replace(/-/g, '')}`;
 import ReviewList from '@/components/reviews/ReviewList';
 import FieldVoices from '@/components/FieldVoices';
 
@@ -41,6 +46,40 @@ export default function DispatchPage() {
         </div>
       </section>
 
+      {/* 교육 시간 구성 */}
+      <section className="border-t border-navy-100 bg-white py-16 sm:py-20">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Formats"
+            title="교육 시간 구성"
+            desc="짧은 특강부터 여러 회차 과정까지, 인원과 교육장 환경에 맞춰 조정합니다. 대면·온라인(실시간) 모두 가능합니다."
+          />
+          <div className="mt-10 overflow-x-auto rounded-xl border border-navy-100">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="bg-navy-50 text-navy-700">
+                <tr>
+                  <th className="px-5 py-3 font-semibold">시간</th>
+                  <th className="px-5 py-3 font-semibold">형태</th>
+                  <th className="px-5 py-3 font-semibold">이런 조직에 맞아요</th>
+                  <th className="px-5 py-3 font-semibold">수강생이 가져가는 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dispatchFormats.map((f) => (
+                  <tr key={f.name} className="border-t border-navy-100 align-top">
+                    <td className="whitespace-nowrap px-5 py-4 text-base font-bold text-accent-dark">{f.time}</td>
+                    <td className="whitespace-nowrap px-5 py-4 font-semibold text-navy-950">{f.name}</td>
+                    <td className="px-5 py-4 leading-relaxed text-navy-600">{f.fit}</td>
+                    <td className="px-5 py-4 leading-relaxed text-navy-600">{f.take}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs text-navy-400">교육비는 시간·인원·주제에 따라 개별 견적으로 안내드립니다.</p>
+        </div>
+      </section>
+
       {/* 출강 대상 */}
       <section className="bg-navy-50 py-16 sm:py-20">
         <div className="container-x">
@@ -62,10 +101,20 @@ export default function DispatchPage() {
           <SectionHeading
             eyebrow="Process"
             title="진행 프로세스"
-            desc="문의부터 피드백까지, 협회가 전 과정을 함께합니다."
+            desc="문의부터 제안서·견적, 교육 후 마무리까지 협회가 함께합니다."
           />
           <div className="mt-10">
             <ProcessSteps />
+          </div>
+          <div className="mt-8 flex flex-col items-start gap-3 rounded-xl border border-accent/30 bg-accent/5 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-semibold text-navy-950">내부 결재용 강의 구성안과 견적서가 필요하신가요?</p>
+              <p className="mt-1 text-sm text-navy-500">교육 목적과 대상만 알려 주시면 기관에 맞춘 제안서를 보내 드립니다.</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <a href={proposalHref} className="btn-primary">교육 제안서 요청</a>
+              <a href={tel} className="btn-secondary">전화 상담 {site.phone}</a>
+            </div>
           </div>
         </div>
       </section>
@@ -105,6 +154,10 @@ export default function DispatchPage() {
               <li>· 기관 맞춤 커리큘럼 제안</li>
               <li>· 온·오프라인 모두 진행 가능</li>
             </ul>
+            <a href={tel} className="mt-6 inline-flex items-center gap-2 rounded-lg border border-navy-200 bg-white px-4 py-3 text-navy-900 hover:border-accent">
+              <span className="text-sm text-navy-500">급하시면 전화 상담</span>
+              <span className="text-lg font-bold">{site.phone}</span>
+            </a>
           </div>
           <div className="rounded-xl border border-navy-100 bg-white p-6 shadow-card sm:p-8">
             <InquiryForm />

@@ -158,8 +158,18 @@ export default function HomePage() {
                     <p className="text-[13px] font-medium leading-snug text-accent-dark">{ins.role}</p>
                   </div>
                 </div>
-                <div className="mt-4 flex-1">
-                  <p className="line-clamp-3 text-sm leading-relaxed text-navy-500">{ins.bio}</p>
+                {ins.highlights && ins.highlights.length > 0 && (
+                  <ul className="mt-4 space-y-1">
+                    {ins.highlights.slice(0, i === 0 ? 4 : 2).map((h) => (
+                      <li key={h} className="flex gap-2 text-[13px] font-medium leading-snug text-navy-800">
+                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="mt-3 flex-1">
+                  <p className="line-clamp-2 text-sm leading-relaxed text-navy-500">{ins.bio}</p>
                 </div>
                 <ul className="mt-4 flex flex-wrap gap-1.5 border-t border-navy-100 pt-4">
                   {ins.expertise.slice(0, i === 0 ? 6 : 3).map((e) => (

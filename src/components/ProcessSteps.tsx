@@ -5,7 +5,7 @@ import { dispatchProcess } from '@/data/dispatchTopics';
 export default function ProcessSteps({ compact = false }: { compact?: boolean }) {
   const steps = compact ? dispatchProcess.slice(0, 4) : dispatchProcess;
   return (
-    <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    <ol className={`grid gap-4 sm:grid-cols-2 ${compact ? 'lg:grid-cols-4' : 'lg:grid-cols-3 xl:grid-cols-6'}`}>
       {steps.map((s, i) => (
         <li key={s.step} className="relative">
           <div className="card h-full">
@@ -18,7 +18,7 @@ export default function ProcessSteps({ compact = false }: { compact?: boolean })
           {i < steps.length - 1 && (
             <span
               aria-hidden
-              className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-navy-200 lg:block"
+              className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-navy-200 xl:block"
             >
               →
             </span>
