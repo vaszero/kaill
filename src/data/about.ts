@@ -10,6 +10,15 @@ export const mission: { title: string; desc: string }[] = [
   { title: '신뢰', desc: '실적과 후기로 증명되는 협회를 지향합니다.' },
 ];
 
+// 협회 AI 교육 윤리 원칙 — 모든 출강·과정에 적용
+export const ethicsPrinciples: { title: string; desc: string }[] = [
+  { title: '개인정보는 넣지 않는다', desc: '실습에는 실제 고객·환자·주민 정보를 쓰지 않고, 기관 내부 자료를 AI에 넣을 때의 기준부터 가르칩니다.' },
+  { title: 'AI 결과는 사람이 확인한다', desc: 'AI가 만든 문장·숫자·출처는 그대로 쓰지 않고 반드시 확인하는 습관을 실습 안에 넣습니다.' },
+  { title: '저작권과 출처를 지킨다', desc: '이미지·글·음악을 만들고 쓸 때의 저작권 기준과 출처 표기를 함께 다룹니다.' },
+  { title: 'AI를 썼다면 밝힌다', desc: '대외 문서·홍보물에 AI를 활용했을 때 어떻게 표기할지 기관 상황에 맞춰 안내합니다.' },
+  { title: '누구나 배울 수 있게', desc: '시니어·소상공인·처음 배우는 분도 따라올 수 있는 속도와 말로 교육합니다.' },
+];
+
 export const history: { year: string; events: string[] }[] = [
   {
     year: '2026',

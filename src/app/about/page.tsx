@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import PageHero from '@/components/PageHero';
 import SectionHeading from '@/components/SectionHeading';
 import InstructorGrid from '@/components/InstructorGrid';
-import { greeting, mission, history } from '@/data/about';
+import { greeting, mission, history, ethicsPrinciples } from '@/data/about';
 
 export const metadata: Metadata = {
   title: '협회 소개',
@@ -55,8 +55,28 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 조직·임원 (대표 강사진) = 세일즈 신뢰 근거 */}
+      {/* AI 교육 윤리 원칙 */}
       <section className="section">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Ethics"
+            title="AI 교육 윤리 원칙"
+            desc="협회의 모든 출강과 과정은 다섯 가지 원칙을 지킵니다. 인공지능기본법과 행정안전부 「공공부문 인공지능 윤리기준」을 반영합니다."
+          />
+          <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {ethicsPrinciples.map((e, i) => (
+              <li key={e.title} className="card h-full">
+                <div className="text-sm font-semibold text-accent-dark">{String(i + 1).padStart(2, '0')}</div>
+                <h3 className="mt-2 text-base font-semibold text-navy-950">{e.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-navy-500">{e.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 조직·임원 (대표 강사진) = 세일즈 신뢰 근거 */}
+      <section className="section border-t border-navy-100">
         <div className="container-x">
           <SectionHeading
             eyebrow="People"

@@ -5,6 +5,7 @@ import TopicCard from '@/components/TopicCard';
 import ProcessSteps from '@/components/ProcessSteps';
 import InstructorGrid from '@/components/InstructorGrid';
 import InquiryForm from '@/components/forms/InquiryForm';
+import NeedsCheck from '@/components/NeedsCheck';
 import { dispatchTopics, dispatchAudiences, dispatchFormats } from '@/data/dispatchTopics';
 import { site } from '@/data/site';
 
@@ -77,6 +78,20 @@ export default function DispatchPage() {
             </table>
           </div>
           <p className="mt-3 text-xs text-navy-400">교육비는 시간·인원·주제에 따라 개별 견적으로 안내드립니다.</p>
+        </div>
+      </section>
+
+      {/* 담당자용 교육 수요 진단 */}
+      <section id="check" className="scroll-mt-28 bg-navy-50 py-16 sm:py-20">
+        <div className="container-x">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+            <SectionHeading
+              eyebrow="Check"
+              title="어떤 교육이 맞을지 모르겠다면, 1분 진단"
+              desc="교육 담당자가 네 가지 질문에 답하면 맞는 교육 수준과 시간을 추천해 드립니다. 결과는 문의 칸에 그대로 채워져 상담이 빨라집니다."
+            />
+            <NeedsCheck />
+          </div>
         </div>
       </section>
 
