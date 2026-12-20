@@ -180,7 +180,7 @@ export default function NewsDetailPage({ params }: { params: { id: string } }) {
         {/* 저자 · 협회 소개 (영상 항목은 개인 저자 표기 없이 CTA만) */}
         {!item.youtubeId && (
         <div className="mt-12 rounded-xl border border-navy-200 bg-navy-50 p-5">
-          <div className="text-sm font-bold text-navy-900">정경 · 한국AI평생교육협회 협회장</div>
+          <div className="text-sm font-bold text-navy-900">정경 · 한국AI평생교육협회 협회장 · 온티어 기업교육연구소 소장</div>
           <div className="mt-0.5 text-xs text-navy-500">
             바스제로 컨설팅 대표 · 한국복지사이버대학교 특임교수 · 한국폴리텍대학 AI 강사
           </div>
