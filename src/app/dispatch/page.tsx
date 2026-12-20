@@ -7,6 +7,7 @@ import InstructorGrid from '@/components/InstructorGrid';
 import InquiryForm from '@/components/forms/InquiryForm';
 import { dispatchTopics, dispatchAudiences } from '@/data/dispatchTopics';
 import ReviewList from '@/components/reviews/ReviewList';
+import FieldVoices from '@/components/FieldVoices';
 
 export const metadata: Metadata = {
   title: 'AI 강사 섭외·출강 | 강원 원주 본부 · 전국 출강',
@@ -82,6 +83,9 @@ export default function DispatchPage() {
           </div>
         </div>
       </section>
+
+      {/* 현장에서 들은 소감 */}
+      <FieldVoices />
 
       {/* 출강 후기 — 수강생이 QR로 직접 남긴 후기 (없으면 숨김) */}
       <ReviewList />

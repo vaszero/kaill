@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import AiPlannerHero from '@/components/home/AiPlannerHero';
+import FieldVoices from '@/components/FieldVoices';
 import NewsBoard from '@/components/home/NewsBoard';
 import YouTubeThumb from '@/components/YouTubeThumb';
 import { newsHref, formatDate } from '@/components/home/newsLink';
@@ -256,6 +257,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 5-1. 현장에서 들은 소감 */}
+      <FieldVoices tone="tint" />
 
       {/* 6. 협력기관 — 업무협약 기관 + 출강기관 */}
       <section className="py-16 sm:py-20">
