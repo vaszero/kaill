@@ -236,11 +236,11 @@ export default function HomePage() {
 
           <div>
             <div className="flex items-end justify-between gap-4">
-              <SectionTitle eyebrow="PRESS" title="언론보도" />
+              <SectionTitle eyebrow="PRESS" title="언론·기관 소개" />
               <MoreLink href="/news/" label="더보기" />
             </div>
             <ul className="mt-8 border-t-2 border-navy-900">
-              {press.map((item) => {
+              {press.slice(0, 5).map((item) => {
                 const { href, external } = newsHref(item);
                 return (
                   <li key={item.id} className="border-b border-navy-200">
