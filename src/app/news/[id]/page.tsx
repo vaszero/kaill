@@ -64,6 +64,24 @@ function Block({ block }: { block: NewsBlock }) {
           {block.caption && <figcaption className="mt-2 text-center text-xs text-navy-400">{block.caption}</figcaption>}
         </figure>
       );
+    case 'video':
+      return (
+        <figure className="my-7">
+          <video
+            src={block.src}
+            poster={block.poster}
+            className="h-auto w-full rounded-xl"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            aria-label={block.caption ?? ''}
+          />
+          {block.caption && <figcaption className="mt-2 text-center text-xs text-navy-400">{block.caption}</figcaption>}
+        </figure>
+      );
     default:
       return <p className="mb-5 leading-[1.9] text-navy-700">{block.text}</p>;
   }

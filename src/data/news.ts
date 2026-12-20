@@ -10,7 +10,8 @@ export type NewsBlock =
   | { type: 'heading'; text: string }
   | { type: 'quote'; text: string }
   | { type: 'cta'; text: string }
-  | { type: 'image'; src: string; caption?: string };
+  | { type: 'image'; src: string; caption?: string }
+  | { type: 'video'; src: string; poster?: string; caption?: string };
 
 export type NewsItem = {
   id: string;
@@ -33,6 +34,57 @@ export type NewsItem = {
 };
 
 const NEWS: NewsItem[] = [
+  {
+    id: 'dispatch-seoul-youth-junggu-genai',
+    category: '출강소식',
+    title: '청년 AI 교육 | 서울청년센터 중구 생성형 AI 활용 교육 2회 과정 – 엑셀·문서 기초부터 바이브 코딩·업무 자동화까지',
+    deck: '서울청년센터 중구 「청년 커리어·실무역량 강화 생성형 AI 활용 교육」 · 2회 과정 · 정민경 강사, 정경 협회장',
+    excerpt:
+      '서울청년센터 중구의 청년 커리어·실무역량 강화 생성형 AI 활용 교육을 2회 과정으로 진행했습니다. 1회차는 정민경 강사가 엑셀·문서 작성 기초 역량을, 2회차는 정경 협회장이 바이브 코딩과 AI 업무 자동화를 실습 중심으로 다뤘습니다.',
+    date: '2026-12-15',
+    dateLabel: '청년 AI 교육 · 2회 과정',
+    author: '한국AI평생교육협회',
+    cover: '/news/syc-junggu-ai-practice.jpg',
+    coverCaption: '서울청년센터 중구 청년 생성형 AI 활용 교육 실습 현장 (참여자 얼굴은 흐림 처리)',
+    body: [
+      {
+        type: 'lead',
+        text: '한국AI평생교육협회가 서울청년센터 중구의 「청년 커리어·실무역량 강화 생성형 AI 활용 교육」을 2회 과정으로 진행했습니다. 생성형 AI를 이미 써 본 청년들이 실무에서 한 단계 더 쓰도록, 1회차는 기초 업무 역량, 2회차는 바이브 코딩과 업무 자동화로 이어지게 구성했습니다.',
+      },
+      { type: 'image', src: '/news/syc-junggu-ai-sign.jpg', caption: '서울청년센터 중구 「청년 커리어·실무역량 강화 생성형 AI 활용 교육」 안내' },
+      { type: 'heading', text: '1회차 · 엑셀·문서 작성 기초 – 생성형 AI 업무 활용 (정민경 강사)' },
+      {
+        type: 'para',
+        text: '1회차는 협회 정민경 강사가 맡았습니다. 취업과 직장 생활에서 가장 자주 쓰는 엑셀과 문서 작성에 생성형 AI를 붙이는 기본 역량 강화 수업으로, 표 정리와 문서 초안 작성처럼 매일 하는 일을 AI와 함께 빠르게 끝내는 방법을 실습했습니다.',
+      },
+      { type: 'heading', text: '2회차 · 바이브 코딩부터 AI 업무 자동화까지 – 「나만의 AI 업무비서 만들기」 (정경 협회장)' },
+      {
+        type: 'para',
+        text: '2회차는 정경 협회장이 「나만의 AI 업무비서 만들기」를 주제로 진행했습니다. 코드를 직접 짜지 않고 말로 지시해 결과물을 만드는 바이브 코딩에서 출발해, 반복 업무를 AI에게 맡기는 업무 자동화까지 한 흐름으로 다뤘습니다.',
+      },
+      { type: 'image', src: '/news/syc-junggu-ai-slide.jpg', caption: '2회차 강의 「나만의 AI 업무비서 만들기」 표지 화면' },
+      {
+        type: 'para',
+        text: '먼저 Claude(클로드)에 구글 드라이브를 연결하고, 업무별 프로젝트와 스킬을 만들어 장착했습니다. 회의 메모를 회의록으로 정리해 드라이브에 저장하고, PPT·한글(HWPX) 문서를 스킬로 만드는 과정을 각자 노트북으로 따라 했습니다.',
+      },
+      {
+        type: 'para',
+        text: '이어서 AI가 내 브라우저를 직접 움직여 지원사업 공고를 모아 표로 정리하는 브라우저 자동화, 여러 AI에게 같은 질문을 던져 비교·종합하는 AI 회의실, 주간 보고 내용을 짧은 요약 영상으로 만드는 과정을 시연과 실습으로 보여 드렸습니다. 무료 버전으로 되는 것은 전원이 직접 실습하고, 유료 기능은 강사 시연으로 나눠 진행했습니다.',
+      },
+      { type: 'quote', text: '“AI에게 묻는 것에서 끝나지 않고, AI가 직접 일하게 만드는 것” – 2회차의 목표' },
+      { type: 'heading', text: '청년 생성형 AI 교육 현장' },
+      { type: 'image', src: '/news/syc-junggu-ai-room.jpg', caption: '서울청년센터 중구 프로그램실에서 진행한 청년 AI 교육' },
+      {
+        type: 'para',
+        text: '수강생들은 각자 노트북을 펴고 화면을 따라 하며 자신의 업무비서를 하나씩 완성해 갔습니다. 중간에는 강의 화면으로 함께 참여하는 실시간 게임으로 배운 내용을 다시 짚었습니다.',
+      },
+      { type: 'video', src: '/news/syc-junggu-ai-game.mp4', poster: '/news/syc-junggu-ai-game-poster.jpg', caption: '강의 중 함께한 실시간 참여 게임' },
+      {
+        type: 'cta',
+        text: '한국AI평생교육협회는 청년센터·대학·기관을 위한 생성형 AI 활용 교육을 진행합니다. 엑셀·문서 기초부터 바이브 코딩, AI 업무 자동화까지 수강생 수준에 맞춰 회차별로 구성해 드립니다. 교육 문의 010-9727-6345',
+      },
+    ],
+  },
   {
     id: 'dispatch-womenceo-threads-2026',
     category: '출강소식',
