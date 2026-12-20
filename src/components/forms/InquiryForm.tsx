@@ -1,12 +1,26 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { submitInquiry } from '@/lib/submitInquiry';
 import { Field, TextArea, SubmitButton, SuccessPanel, ErrorNote } from './formParts';
 
 // B2B 출강 문의 폼 — 필수는 최소화(담당자·연락처·요청내용), 나머지는 선택.
 export default function InquiryForm() {
   const [status, setStatus] = useState<'idle' | 'pending' | 'done' | 'error'>('idle');
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // 첫 화면 「AI 강의안」에서 넘어오면 고른 구성을 미리 채워 둠 (?plan=…&topic=…&org=…)
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const f = formRef.current;
+    if (!f || !q.get('plan')) return;
+    const set = (name: string, v: string | null) => {
+      const el = f.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null;
+      if (el && v && !el.value) el.value = v;
+    };
+    set('message', q.get('plan') + '\n\n(교육 목적·인원·희망 일정을 이어서 적어 주세요)');
+    set('topic', q.get('topic'));
+  }, [status]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -28,7 +42,7 @@ export default function InquiryForm() {
   if (status === 'done') return <SuccessPanel onReset={() => setStatus('idle')} />;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
       {/* 필수 최소 */}
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="담당자명" name="contactName" required placeholder="홍길동" />

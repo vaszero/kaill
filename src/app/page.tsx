@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import HomeHero from '@/components/home/HomeHero';
+import AiPlannerHero from '@/components/home/AiPlannerHero';
 import NewsBoard from '@/components/home/NewsBoard';
 import YouTubeThumb from '@/components/YouTubeThumb';
 import { newsHref, formatDate } from '@/components/home/newsLink';
@@ -32,7 +32,7 @@ const press = news.filter((n) => n.category === '언론보도').sort(byDateDesc)
 export default function HomePage() {
   return (
     <>
-      <HomeHero />
+      <AiPlannerHero />
 
       {/* 2. 공지사항·출강소식 + 바로가기 */}
       <section className="pb-16 pt-14 sm:pb-20 sm:pt-16">
