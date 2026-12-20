@@ -29,6 +29,11 @@ export default function Footer() {
                 원주·강원 AI 교육
               </Link>
             </li>
+            <li>
+              <Link href="/small-business/" className="text-navy-700 transition hover:text-accent-dark">
+                소상공인 AI 마케팅 교육
+              </Link>
+            </li>
           </ul>
           <SocialLinks variant="header" />
         </div>

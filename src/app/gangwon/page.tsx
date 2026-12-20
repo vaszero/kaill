@@ -82,6 +82,10 @@ export default function GangwonPage() {
               <Link href="/news/" className="font-semibold text-accent-dark hover:underline">
                 소식·활동
               </Link>
+              에서, 소상공인 대상 교육은{' '}
+              <Link href="/small-business/" className="font-semibold text-accent-dark hover:underline">
+                소상공인 AI 마케팅 교육
+              </Link>
               에서 볼 수 있습니다.
             </p>
           </div>
