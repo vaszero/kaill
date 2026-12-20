@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { submitInquiry } from '@/lib/submitInquiry';
-import { Field, TextArea, SubmitButton, SuccessPanel, ErrorNote } from './formParts';
+import { Field, TextArea, SubmitButton, SuccessPanel, ErrorNote, Consent } from './formParts';
 
 // 일반·제휴 문의 폼.
 export default function GeneralForm() {
@@ -40,6 +40,7 @@ export default function GeneralForm() {
         placeholder="제휴·협력·기타 문의 내용을 남겨주세요."
         rows={4}
       />
+      <Consent items="이름·소속, 이메일, 문의 내용" />
       <ErrorNote show={status === 'error'} />
       <SubmitButton pending={status === 'pending'} label="문의 보내기" />
     </form>

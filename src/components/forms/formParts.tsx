@@ -101,3 +101,28 @@ export function ErrorNote({ show }: { show: boolean }) {
     </p>
   );
 }
+
+// 개인정보 수집·이용 동의 (필수) — 체크해야 제출됩니다.
+export function Consent({ items }: { items: string }) {
+  return (
+    <div className="rounded-lg border border-navy-100 bg-white p-4 text-sm">
+      <label className="flex cursor-pointer items-start gap-2.5 font-medium text-navy-800">
+        <input type="checkbox" name="privacyAgree" value="동의함" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#3e9b94]" />
+        <span>
+          개인정보 수집·이용에 동의합니다. <span className="text-red-500">(필수)</span>
+        </span>
+      </label>
+      <ul className="mt-2 space-y-0.5 pl-6 text-xs leading-relaxed text-navy-500">
+        <li>수집 항목: {items}</li>
+        <li>이용 목적: 문의 답변·상담·교육 안내</li>
+        <li>보유 기간: 문의 처리 후 1년 뒤 파기</li>
+        <li>
+          동의하지 않으셔도 대표전화로 문의하실 수 있습니다.{' '}
+          <a href="/privacy/" target="_blank" className="underline underline-offset-2 hover:text-navy-800">
+            개인정보처리방침 보기
+          </a>
+        </li>
+      </ul>
+    </div>
+  );
+}

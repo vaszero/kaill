@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { submitInquiry } from '@/lib/submitInquiry';
-import { Field, TextArea, SubmitButton, SuccessPanel, ErrorNote } from './formParts';
+import { Field, TextArea, SubmitButton, SuccessPanel, ErrorNote, Consent } from './formParts';
 
 // B2B 출강 문의 폼 — 필수는 최소화(담당자·연락처·요청내용), 나머지는 선택.
 export default function InquiryForm() {
@@ -68,6 +68,7 @@ export default function InquiryForm() {
         </div>
       </div>
 
+      <Consent items="담당자명, 연락처, 이메일, 요청 내용 (선택: 기관명·인원·주제·일정)" />
       <ErrorNote show={status === 'error'} />
       <SubmitButton pending={status === 'pending'} label="출강 문의 접수하기" />
       <p className="text-center text-xs text-navy-400">

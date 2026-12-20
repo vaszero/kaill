@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { submitInquiry } from '@/lib/submitInquiry';
-import { Field, TextArea, SubmitButton, SuccessPanel, ErrorNote } from './formParts';
+import { Field, TextArea, SubmitButton, SuccessPanel, ErrorNote, Consent } from './formParts';
 
 // 강사양성과정 문의·신청 폼 — 간단 신청 후 담당자 안내.
 export default function TrainingForm() {
@@ -40,6 +40,7 @@ export default function TrainingForm() {
         placeholder="현재 경력, 관심 분야, 궁금한 점 등을 남겨주세요. (선택)"
         rows={4}
       />
+      <Consent items="이름, 연락처, 이메일, 문의 내용" />
       <ErrorNote show={status === 'error'} />
       <SubmitButton pending={status === 'pending'} label="과정 문의·신청하기" />
       <p className="text-center text-xs text-navy-400">

@@ -80,7 +80,12 @@ export default function Footer() {
           </p>
 
           <div className="mt-6 flex flex-col gap-1.5 text-xs text-navy-400 sm:flex-row sm:items-center sm:justify-between">
-            <span>© {site.name}. All rights reserved.</span>
+            <span>
+              © {site.name}. All rights reserved.{' '}
+              <Link href="/privacy/" className="ml-2 font-semibold text-navy-700 hover:text-navy-950">
+                개인정보처리방침
+              </Link>
+            </span>
             <span>본 사이트는 클로드 AI를 활용해 제작되었습니다.</span>
           </div>
         </div>

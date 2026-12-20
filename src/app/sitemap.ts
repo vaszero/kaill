@@ -7,7 +7,7 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
-  const pages = ['/', '/about/', '/dispatch/', '/training/', '/news/', '/faq/', '/contact/', '/gangwon/'].map((p) => ({
+  const pages = ['/', '/about/', '/dispatch/', '/training/', '/news/', '/faq/', '/contact/', '/gangwon/', '/privacy/'].map((p) => ({
     url: `${base}${p}`,
     changeFrequency: 'weekly' as const,
     priority: p === '/' ? 1 : 0.8,
